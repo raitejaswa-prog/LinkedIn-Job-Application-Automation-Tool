@@ -5,13 +5,13 @@ async function sendApplictionEmail(recuiterEmail){
     const transport = nodemailer.createTransport({
         service: 'gmail',
         auth:{
-            user: 'hobbitfrodobaggins01@gmail.com',
-            pass: 'adgn wjke weqw zlce'
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS,
         }
     });
 
     const mailOption = {
-        from: 'hobbitfrodobaggins01@gmail.com',
+        from: process.env.EMAIL_USER,
         to: recuiterEmail,
         subject: 'Application for Java Devloper (Contract) Position',
         text: 'Dear Recruiter,\n\nI came across your job position and would like to apply. Please find my resume attached.\n\nRegards,\nTejaswa Rai',
